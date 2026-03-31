@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Responsive portfolio website built with HTML, CSS, and JavaScript." />
+  <title>Vladimirs Larionovs | Portfolio</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="#home" class="logo" aria-label="Go to home section">VL</a>
+
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="siteNav" aria-label="Open navigation menu">
+        ☰
+      </button>
+
+      <nav id="siteNav" class="site-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><button id="themeToggle" class="theme-btn" aria-label="Toggle dark mode">🌙</button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">Portfolio Website</p>
+          <h1>Hello, I’m Vladimirs Larionovs</h1>
+          <p class="lead">
+            I am a Computer Science student and industrial equipment engineer mechanic interested in software development,
+            automation, web technologies, and practical IT solutions.
+          </p>
+          <div class="hero-actions">
+            <a class="btn primary" href="#projects">View Projects</a>
+            <a class="btn secondary" href="#contact">Contact Me</a>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <img
+            src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=900&q=80"
+            alt="Laptop on a desk with code on the screen"
+          />
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <div class="container">
+        <h2>About Me</h2>
+        <p>
+          I enjoy building useful software and learning by doing. My background combines hands-on technical work,
+          documentation, industrial systems, and programming. I like projects where software solves real-world problems.
+        </p>
+      </div>
+    </section>
+
+    <section id="skills" class="section alt">
+      <div class="container">
+        <h2>Skills</h2>
+        <div class="skills-grid">
+          <article class="card">
+            <h3>Frontend</h3>
+            <p>HTML, CSS, JavaScript, responsive design, accessible interfaces.</p>
+          </article>
+          <article class="card">
+            <h3>Backend</h3>
+            <p>C#, ASP.NET Core, REST API basics, MySQL, Docker.</p>
+          </article>
+          <article class="card">
+            <h3>Tools</h3>
+            <p>GitHub, Postman, Visual Studio, VS Code, Docker Desktop.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Projects</h2>
+            <p>Use the buttons to filter project cards.</p>
+          </div>
+          <div class="filters" role="group" aria-label="Project filters">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="web">Web</button>
+            <button class="filter-btn" data-filter="automation">Automation</button>
+            <button class="filter-btn" data-filter="software">Software</button>
+          </div>
+        </div>
+
+        <div class="projects-grid">
+          <article class="card project-card" data-category="software">
+            <h3>Digital Protocol for Pharmaceutical Manufacturing</h3>
+            <p>
+              A graduation project focused on digitizing production protocols with structured data entry,
+              process tracking, and report generation.
+            </p>
+          </article>
+
+          <article class="card project-card" data-category="automation">
+            <h3>ESP32 VFD Control Interface</h3>
+            <p>
+              A practical control project using ESP32 and a touchscreen to communicate with a frequency inverter.
+            </p>
+          </article>
+
+          <article class="card project-card" data-category="web">
+            <h3>Portfolio Website</h3>
+            <p>
+              A responsive portfolio built with semantic HTML, modern CSS, and interactive JavaScript features.
+            </p>
+          </article>
+
+          <article class="card project-card" data-category="software">
+            <h3>Workshop Management Group Project</h3>
+            <p>
+              A collaborative project for managing workshop orders and personnel information.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt">
+      <div class="container cta">
+        <h2>Want to know more?</h2>
+        <p>Click the button to see a short message created with JavaScript.</p>
+        <button id="messageBtn" class="btn primary">Show Message</button>
+        <p id="dynamicMessage" class="dynamic-message" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="container">
+        <h2>Contact</h2>
+        <form id="contactForm" class="contact-form" novalidate>
+          <div>
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" placeholder="Your name" required />
+          </div>
+          <div>
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" placeholder="your@email.com" required />
+          </div>
+          <div>
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5" placeholder="Write a message..." required></textarea>
+          </div>
+          <button type="submit" class="btn primary">Send</button>
+          <p id="formStatus" class="form-status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; <span id="year"></span> Vladimirs Larionovs. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
